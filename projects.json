@@ -1,0 +1,34 @@
+[
+  {
+    "name": "QNA",
+    "stack": "HTML, CSS, JavaScript",
+    "description": "QNA — 자주 묻는 질문(FAQ) 형식의 연습용 사이트. 아코디언 인터랙션, 시맨틱 마크업.",
+    "liveUrl": "QNA/index.html",
+    "repoUrl": "",
+    "details": {}
+  },
+  {
+    "name": "QNA2 — 사과게임",
+    "stack": "HTML, CSS, JavaScript",
+    "description": "사과게임 — 1~9 숫자 사과를 드래그해 둘을 맞붙이면 합이 10일 때 사라지는 게임.",
+    "liveUrl": "qna2/index.html",
+    "repoUrl": "",
+    "details": {}
+  },
+  {
+    "name": "Taste",
+    "stack": "HTML, CSS, JavaScript",
+    "description": "Taste 프로젝트.",
+    "liveUrl": "taste/index.html",
+    "repoUrl": "",
+    "details": {}
+  },
+  {
+    "name": "Tester",
+    "stack": "HTML, CSS, JavaScript",
+    "description": "Tester 프로젝트.",
+    "liveUrl": "tester/index.html",
+    "repoUrl": "",
+    "details": {}
+  }
+]

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사과게임 — 10 만들기</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="header__title">사과게임</h1>
+    <p class="header__desc">숫자 사과를 드래그해서 둘을 맞붙이면 합이 10이 되면 사라집니다.</p>
+    <div class="header__info">
+      <span class="score">맞춘 쌍: <strong id="score">0</strong></span>
+      <button type="button" class="btn btn--reset" id="reset">다시 하기</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="game-area" id="game-area" aria-label="사과 놀이 영역">
+      <!-- 사과들은 script에서 생성 -->
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

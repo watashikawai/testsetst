@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QNA — 자주 묻는 질문</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="header__inner">
+      <h1 class="header__title">QNA</h1>
+      <p class="header__desc">자주 묻는 질문과 답변을 정리한 연습용 사이트입니다.</p>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <section class="qna" aria-label="질문과 답변 목록">
+      <ul class="qna__list">
+        <li class="qna__item">
+          <button type="button" class="qna__question" aria-expanded="false" aria-controls="answer-1" id="question-1">
+            <span class="qna__question-text">이 사이트는 어떤 목적으로 만들어졌나요?</span>
+            <span class="qna__icon" aria-hidden="true"></span>
+          </button>
+          <div class="qna__answer" id="answer-1" role="region" aria-labelledby="question-1" hidden>
+            <p>프론트엔드 연습과 HTML·CSS·JavaScript 구조 익히기를 위해 만든 연습용 페이지입니다. 시맨틱 마크업, 접근성, 간단한 인터랙션을 다룹니다.</p>
+          </div>
+        </li>
+        <li class="qna__item">
+          <button type="button" class="qna__question" aria-expanded="false" aria-controls="answer-2" id="question-2">
+            <span class="qna__question-text">질문을 펼치거나 접을 수 있나요?</span>
+            <span class="qna__icon" aria-hidden="true"></span>
+          </button>
+          <div class="qna__answer" id="answer-2" role="region" aria-labelledby="question-2" hidden>
+            <p>네. 각 질문을 클릭하면 답변이 보이고, 다시 클릭하면 접힙니다. 키보드로도 탭 이동 후 Enter로 열고 닫을 수 있습니다.</p>
+          </div>
+        </li>
+        <li class="qna__item">
+          <button type="button" class="qna__question" aria-expanded="false" aria-controls="answer-3" id="question-3">
+            <span class="qna__question-text">추가로 다루는 내용이 있나요?</span>
+            <span class="qna__icon" aria-hidden="true"></span>
+          </button>
+          <div class="qna__answer" id="answer-3" role="region" aria-labelledby="question-3" hidden>
+            <p>반응형 레이아웃, 버튼 포커스 스타일, aria 속성을 이용한 접근성 처리 등을 연습할 수 있도록 구성했습니다.</p>
+          </div>
+        </li>
+        <li class="qna__item">
+          <button type="button" class="qna__question" aria-expanded="false" aria-controls="answer-4" id="question-4">
+            <span class="qna__question-text">문의는 어떻게 하면 되나요?</span>
+            <span class="qna__icon" aria-hidden="true"></span>
+          </button>
+          <div class="qna__answer" id="answer-4" role="region" aria-labelledby="question-4" hidden>
+            <p>이 페이지는 연습용이므로 실제 문의 채널은 없습니다. 포트폴리오나 GitHub 저장소를 통해 연락할 수 있습니다.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <p class="footer__text">QNA — 연습용 FAQ 페이지. 구조와 스타일은 자유롭게 수정해 보세요.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

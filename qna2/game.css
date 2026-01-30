@@ -1,0 +1,175 @@
+/* 사과게임 — 10 만들기 */
+
+:root {
+  --color-bg: #fef8f0;
+  --color-surface: #fff;
+  --color-apple: #e85d4c;
+  --color-apple-dark: #c94a3a;
+  --color-leaf: #5a9a52;
+  --color-text: #2c2825;
+  --color-text-on: #fff;
+  --color-border: #e8e0d8;
+  --shadow: 0 2px 8px rgba(44, 40, 37, 0.12);
+  --radius: 50%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 16px;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.header {
+  padding: 1rem 1.5rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.header__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  color: var(--color-apple-dark);
+}
+
+.header__desc {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.header__info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.score {
+  font-size: 0.95rem;
+}
+
+.btn {
+  padding: 0.4rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #f5f0eb;
+}
+
+.btn--reset {
+  background: var(--color-apple);
+  color: var(--color-text-on);
+  border-color: var(--color-apple-dark);
+}
+
+.btn--reset:hover {
+  background: var(--color-apple-dark);
+}
+
+.main {
+  padding: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.game-area {
+  min-height: 320px;
+  padding: 1rem;
+  background: linear-gradient(180deg, #faf6f0 0%, #f5efe6 100%);
+  border: 2px dashed var(--color-border);
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 1rem;
+}
+
+/* 사과 */
+.apple {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 30% 30%, #f08a7e, var(--color-apple));
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-on);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  cursor: grab;
+  user-select: none;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.apple::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 10px;
+  background: var(--color-leaf);
+  border-radius: 50% 50% 0 0;
+}
+
+.apple:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(44, 40, 37, 0.18);
+}
+
+.apple:active {
+  cursor: grabbing;
+}
+
+.apple.dragging {
+  opacity: 0.7;
+  transform: scale(1.1);
+  z-index: 10;
+}
+
+.apple.drag-over {
+  outline: 3px solid var(--color-apple-dark);
+  outline-offset: 2px;
+}
+
+.apple.removing {
+  animation: pop 0.3s ease forwards;
+}
+
+@keyframes pop {
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .apple {
+    width: 52px;
+    height: 52px;
+    font-size: 1.25rem;
+  }
+}

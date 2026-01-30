@@ -1,0 +1,289 @@
+/* -----------------------------------------------------------------------------
+   Portfolio — process & structure
+   Simple, document-like layout. Minimal animation. Clear hierarchy.
+   ----------------------------------------------------------------------------- */
+
+:root {
+  --color-text: #1a1a1a;
+  --color-text-muted: #4a4a4a;
+  --color-bg: #fafafa;
+  --color-surface: #fff;
+  --color-border: #e0e0e0;
+  --color-accent: #2563eb;
+  --color-accent-visited: #4338ca;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", monospace;
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  --measure: 65ch;
+  --line-height: 1.6;
+  --radius: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* -----------------------------------------------------------------------------
+   Header & navigation
+   ----------------------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-l);
+  margin: 0;
+  padding: var(--space-m) var(--space-xl);
+  list-style: none;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.nav__link {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.nav__link:hover {
+  color: var(--color-accent);
+}
+
+.nav__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* -----------------------------------------------------------------------------
+   Main content
+   ----------------------------------------------------------------------------- */
+
+.main {
+  max-width: 50rem;
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--space-xl);
+}
+
+/* -----------------------------------------------------------------------------
+   Intro (photo + lead text) — 첫 화면 전체를 채우고, 아래 내용은 스크롤 후 노출
+   ----------------------------------------------------------------------------- */
+
+.intro {
+  margin-bottom: var(--space-3xl);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+}
+
+.intro__content {
+  width: 100%;
+  display: grid;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+@media (min-width: 42rem) {
+  .intro__content {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+.intro__photo-wrap {
+  width: 240px;
+  height: 240px;
+  flex-shrink: 0;
+  background-color: var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.intro__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro__heading {
+  margin: 0 0 var(--space-m);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.intro__lead,
+.intro__note {
+  margin: 0 0 var(--space-m);
+  color: var(--color-text-muted);
+}
+
+.intro__note {
+  font-size: 0.9375rem;
+}
+
+/* -----------------------------------------------------------------------------
+   Sections
+   ----------------------------------------------------------------------------- */
+
+.section {
+  margin-bottom: var(--space-3xl);
+}
+
+.section__heading {
+  margin: 0 0 var(--space-m);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.section__lead {
+  margin: 0 0 var(--space-l);
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.section__content {
+  max-width: var(--measure);
+}
+
+/* Prose: readable body text */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose p {
+  margin: 0 0 var(--space-m);
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.prose ul {
+  margin: 0 0 var(--space-m);
+  padding-left: 1.25rem;
+}
+
+.prose li {
+  margin-bottom: var(--space-xs);
+}
+
+.prose li:last-child {
+  margin-bottom: 0;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+/* -----------------------------------------------------------------------------
+   Projects
+   ----------------------------------------------------------------------------- */
+
+.project {
+  padding: var(--space-l) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.project:last-of-type {
+  border-bottom: none;
+}
+
+.project__title {
+  margin: 0 0 var(--space-s);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.project__meta {
+  margin-bottom: var(--space-m);
+}
+
+.project__stack {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.project__subheading {
+  margin: var(--space-m) 0 var(--space-s);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.project__body {
+  margin-bottom: var(--space-m);
+}
+
+.project__links {
+  display: flex;
+  gap: var(--space-l);
+}
+
+.project__link {
+  font-size: 0.9375rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.project__link:visited {
+  color: var(--color-accent-visited);
+}
+
+.project__link:hover {
+  text-decoration: underline;
+}
+
+.project__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* -----------------------------------------------------------------------------
+   Footer
+   ----------------------------------------------------------------------------- */
+
+.site-footer {
+  margin-top: var(--space-3xl);
+  padding: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.site-footer__text {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}

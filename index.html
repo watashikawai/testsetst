@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="신입 프론트엔드 개발자 포트폴리오 — 화면 이해, 구조화, 구현 과정을 중심으로 한 개인 사이트.">
+  <title>프론트엔드 포트폴리오 — 과정과 구조</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-projects-url="projects.json">
+  <header class="site-header" role="banner">
+    <nav class="nav" aria-label="메인 내비게이션">
+      <ul class="nav__list">
+        <li><a href="#intro" class="nav__link">소개</a></li>
+        <li><a href="#how-i-think" class="nav__link">사고 방식</a></li>
+        <li><a href="#projects" class="nav__link">프로젝트</a></li>
+        <li><a href="#limitations" class="nav__link">한계</a></li>
+        <li><a href="#direction" class="nav__link">방향</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main" id="main-content">
+    <section class="intro" id="intro" aria-labelledby="intro-heading">
+      <div class="intro__content">
+        <div class="intro__photo-wrap">
+          <img
+            src="images/profile.jpg"
+            alt="프로필 사진"
+            class="intro__photo"
+            width="240"
+            height="240"
+          >
+        </div>
+        <div class="intro__text">
+          <h1 id="intro-heading" class="intro__heading">신입 프론트엔드 개발자</h1>
+          <p class="intro__lead">
+            이 사이트는 화려한 결과물보다, 화면을 어떻게 이해하고 구조화하며 구현해 나가는지를
+            보여주기 위해 만들었습니다. 요구사항 해석, UI 구조, 구현 과정에서의 선택이
+            자연스럽게 드러나도록 구성했습니다.
+          </p>
+          <p class="intro__note">
+            실무자나 팀원으로서 검토해 주신다면, 제가 어떻게 생각하고 접근하는지,
+            어디까지 성장하고 있는지 파악하는 데 도움이 되었으면 합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how-i-think" id="how-i-think" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="section__heading">프론트엔드를 어떻게 바라보는지</h2>
+      <div class="section__content prose">
+        <p>
+          UI를 단순한 구현이 아니라 읽고 수정해 나가는 설계의 과정으로 다룹니다.
+          그래서 읽기 쉬운 HTML, 예측 가능한 CSS, 동작이 드러나는 JavaScript를 중요하게 생각합니다.
+        </p>
+        <ul>
+          <li><strong>구조:</strong> 시맨틱 마크업과 일관된 네이밍으로, 다른 사람(그리고 미래의 나)이 코드를 따라갈 수 있게 합니다.</li>
+          <li><strong>유지보수성:</strong> 영리함보다 명확함을, 큰 덩어리보다 작고 집중된 단위를 선호합니다.</li>
+          <li><strong>요구사항:</strong> “요청된 것”과 “내가 가정한 것”을 구분하고, 둘 다 설명 가능하게 정리하려고 합니다.</li>
+        </ul>
+        <p>
+          모든 것을 다 안다고 말하지 않습니다. 아래 프로젝트에는 잘 된 부분, 아쉬운 부분,
+          다르게 했을 부분을 함께 적었습니다. 그 과정이 보이면 학습의 흐름도 보인다고 생각하기 때문입니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="section__heading">프로젝트</h2>
+      <p class="section__lead">
+        완성된 화면뿐 아니라 구현 과정과 고민의 흔적을 함께 보여줍니다. 레이아웃 구성,
+        인터랙션 처리, 코드 구조에 대한 설명을 통해 설계의 과정이 드러나도록 했습니다.
+        미완성이나 아쉬운 부분도 숨기지 않고, 개선 방향과 함께 제시합니다.
+      </p>
+
+      <div class="projects__list" id="projects-list">
+      <article class="project" id="project-1">
+        <h3 class="project__title">프로젝트 이름</h3>
+        <div class="project__meta">
+          <span class="project__stack">HTML, CSS, JavaScript</span>
+        </div>
+
+        <div class="project__body prose">
+          <h4 class="project__subheading">무엇인지</h4>
+          <p>UI와 목표에 대한 짧은 설명. 어떤 문제를 다루거나 무엇을 연습했는지.</p>
+
+          <h4 class="project__subheading">왜 이렇게 만들었는지</h4>
+          <p>레이아웃, 컴포넌트 구조, 기술 선택에 대한 이유. 무엇을 우선했는지(예: 단순함, 재사용, 성능).</p>
+
+          <h4 class="project__subheading">구조</h4>
+          <p>HTML 구성, CSS 분리 방식(예: 컴포넌트별/페이지별), JavaScript 구조. 파일·네이밍 규칙이 있다면 함께 적습니다.</p>
+
+          <h4 class="project__subheading">트레이드오프</h4>
+          <p>포기하거나 단순화한 것(예: 빌드 없음, 제한된 브라우저 지원, 수동 업데이트)과 그렇게 해도 괜찮았던 이유.</p>
+
+          <h4 class="project__subheading">한계와 개선 방향</h4>
+          <p>알고 있는 버그, 빠진 기능, 시간이 더 있으면 할 리팩터링. 잘못했던 가정이나 실수와 고치고 싶은 부분.</p>
+        </div>
+
+        <div class="project__links">
+          <a href="#" class="project__link" rel="noopener noreferrer">보기</a>
+          <a href="#" class="project__link" rel="noopener noreferrer">소스 코드</a>
+        </div>
+      </article>
+
+      <!-- 프로젝트마다 이 article 블록을 복사해 내용을 채우면 됩니다 -->
+      <article class="project" id="project-2">
+        <h3 class="project__title">두 번째 프로젝트</h3>
+        <div class="project__meta">
+          <span class="project__stack">HTML, CSS, JavaScript</span>
+        </div>
+        <div class="project__body prose">
+          <p>위와 같은 소제목으로 채우면 됩니다: 무엇인지, 왜 이렇게 만들었는지, 구조, 트레이드오프, 한계와 개선 방향.</p>
+        </div>
+        <div class="project__links">
+          <a href="#" class="project__link">보기</a>
+          <a href="#" class="project__link">소스 코드</a>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="section limitations" id="limitations" aria-labelledby="limitations-heading">
+      <h2 id="limitations-heading" class="section__heading">현재 한계</h2>
+      <div class="section__content prose">
+        <p>
+          실무 경험이 제한된 현재 상태를 숨기지 않습니다. 대신 그 한계를 정확히 인식하고,
+          반복적인 구현과 개선을 통해 성장하고 있음을 분명히 드러내고 싶습니다.
+        </p>
+        <ul>
+          <li>실제 서비스 경험은 아직 적고, 대부분은 학습용 프로젝트와 소규모 인터페이스입니다.</li>
+          <li>대규모·장기 운영 서비스 프로젝트 경험은 아직 없습니다.</li>
+          <li>접근성, 성능, 테스트 등 깊이를 더 쌓아 가는 중인 영역이 있습니다.</li>
+        </ul>
+        <p>
+          연습과 프로젝트를 거쳐, 나중에는 팀과의 협업까지 이어가며 이 격차를 줄여 나가고 있습니다.
+          이 포트폴리오는 그 과정에 맞춰 계속 업데이트할 예정입니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="section direction" id="direction" aria-labelledby="direction-heading">
+      <h2 id="direction-heading" class="section__heading">방향</h2>
+      <div class="section__content prose">
+        <p>
+          앞으로의 경험이 자연스럽게 쌓일 수 있도록 이 사이트는 확장 가능한 구조를 가집니다.
+          더 정리된 컴포넌트, 더 명확한 기술 설명, 팀이나 실무에서의 경험이 생기면 그 이야기도 함께 기록할 계획입니다.
+        </p>
+        <p>
+          여기까지 읽어 주셨고, 선택이나 프로젝트에 대해 더 물어보고 싶다면 이야기 나누고 싶습니다.
+          이 포트폴리오의 성공 기준은 인상이 아니라 이해에 있습니다. 방문자가 사고 방식과 방향성을 파악하고,
+          그 내용을 바탕으로 대화를 이어갈 수 있다면 자기소개서로서의 역할을 충분히 한 것입니다.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p class="site-footer__text">
+      포트폴리오 — 과정과 구조. 콘텐츠가 바뀔 때마다 갱신합니다.
+    </p>
+  </footer>
+
+  <script src="scripts/main.js"></script>
+</body>
+</html>

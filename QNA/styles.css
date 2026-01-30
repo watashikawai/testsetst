@@ -1,0 +1,199 @@
+/* QNA — 연습용 FAQ 사이트 스타일 */
+
+:root {
+  --color-bg: #f5f2ee;
+  --color-surface: #fff;
+  --color-border: #e2ddd6;
+  --color-text: #2c2825;
+  --color-text-muted: #6b6560;
+  --color-accent: #2d6a5a;
+  --color-accent-hover: #234d42;
+  --color-focus: #2d6a5a;
+  --font-sans: "Noto Sans KR", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --shadow-sm: 0 1px 3px rgba(44, 40, 37, 0.06);
+  --shadow-md: 0 4px 12px rgba(44, 40, 37, 0.08);
+  --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* Header */
+.header {
+  padding: 2rem 1.5rem 2.5rem;
+  background: linear-gradient(180deg, #fff 0%, var(--color-bg) 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__inner {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.header__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+}
+
+.header__desc {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+/* Main */
+.main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* QNA list */
+.qna__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.qna__item {
+  margin-bottom: 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.qna__item:last-child {
+  margin-bottom: 0;
+}
+
+/* Question button */
+.qna__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.qna__question:hover {
+  background: rgba(45, 106, 90, 0.06);
+}
+
+.qna__question:focus {
+  outline: none;
+}
+
+.qna__question:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.qna__question-text {
+  flex: 1;
+  padding-right: 1rem;
+}
+
+/* Chevron icon */
+.qna__icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-right: 2px solid var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  transform: rotate(45deg);
+  margin-bottom: 4px;
+  transition: transform 0.25s ease;
+}
+
+.qna__item[data-open] .qna__icon {
+  transform: rotate(-135deg);
+  margin-bottom: -4px;
+}
+
+/* Answer */
+.qna__answer {
+  border-top: 1px solid var(--color-border);
+}
+
+.qna__answer[hidden] {
+  display: none;
+}
+
+.qna__answer p {
+  margin: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+/* Footer */
+.footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.footer__text {
+  max-width: 42rem;
+  margin: 0 auto;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .qna__icon {
+    transition: none;
+  }
+}
+
+/* Narrow */
+@media (max-width: 480px) {
+  .header {
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .header__title {
+    font-size: 1.5rem;
+  }
+
+  .main {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .qna__question {
+    padding: 0.875rem 1rem;
+  }
+
+  .qna__answer p {
+    padding: 0.875rem 1rem 1rem;
+  }
+}
